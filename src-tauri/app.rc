@@ -1,0 +1,7 @@
+// ★ VERSIONINFO は絶対に書かない（Tauri が作る）
+// ★ RT_MANIFEST も Tauri 側に一本化（ここには書かない）
+// ★ ICON も Tauri 側に一本化（tauri.conf.json で指定）
+
+// 1 ICON "app.ico"   // ← 削除済み（Tauri に一本化）
+
+// （ほかに必要なカーソル/文字列テーブル等があればここに追記）

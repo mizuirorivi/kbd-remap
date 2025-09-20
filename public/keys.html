@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detected Keys</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 16px; }
+      h1 { margin: 0 0 12px; font-size: 18px; }
+      ul { list-style: none; padding: 0; margin: 0; }
+      li { margin: 6px 0; padding: 8px 10px; border-radius: 6px; border-left: 4px solid #0ea5e9; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #18181b; color: #e5e7eb; }
+        li { background: #27272a; }
+      }
+      @media (prefers-color-scheme: light) {
+        body { background: #f8fafc; color: #0f172a; }
+        li { background: #ffffff; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Detected Keys</h1>
+    <p id="summary" style="margin: 8px 0 16px; opacity: .8;"></p>
+    <ul id="list"></ul>
+    <script>
+      (function() {
+        const params = new URLSearchParams(location.search);
+        const title = params.get('title') || 'Detected Keys';
+        const evidenceJson = params.get('evidence');
+        const titleEl = document.getElementById('title');
+        const summaryEl = document.getElementById('summary');
+        try {
+          const items = evidenceJson ? JSON.parse(decodeURIComponent(evidenceJson)) : [];
+          titleEl.textContent = `${title} (${items.length})`;
+          summaryEl.textContent = `Total detected keys: ${items.length}`;
+          const ul = document.getElementById('list');
+          items.forEach((t) => {
+            const li = document.createElement('li');
+            li.textContent = String(t);
+            ul.appendChild(li);
+          });
+        } catch (e) {
+          titleEl.textContent = title;
+          summaryEl.textContent = '';
+          const ul = document.getElementById('list');
+          const li = document.createElement('li');
+          li.textContent = 'Failed to parse evidence.';
+          ul.appendChild(li);
+        }
+      })();
+    </script>
+  </body>
+  </html>

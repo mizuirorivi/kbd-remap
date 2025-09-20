@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//mnt/c/Users/mizuiro_rivi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rdev-0.5.3/src/**)",
+      "Bash(cargo check:*)",
+      "Bash(bun run:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(powershell:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
